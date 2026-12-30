@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Demo — ecofocus</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Newsreader:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #000000;
+    --slate: #4d4d4d;
+    --alabaster: #ffffff;
+    --muted: #f5f5f5;
+    --forest: #d4ed31;
+    --forest-600: #a8b826;
+    --border: #e5e5e5;
+    --ink-rgb: 0, 0, 0;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #ffffff;
+    color: var(--ink);
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "cv01", "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .font-display { font-family: 'Newsreader', ui-serif, Georgia, serif; }
+  .font-mono-brand { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+  .tracking-tight { letter-spacing: -0.02em; }
+  .border-hairline { border: 1px solid var(--border); }
+  .bg-alabaster { background-color: var(--alabaster); }
+  .bg-muted { background-color: var(--muted); }
+  .text-ink { color: var(--ink); }
+  .text-slate { color: var(--slate); }
+  .text-forest { color: var(--forest); }
+  .bg-forest { background-color: var(--forest); }
+  .border-forest { border-color: var(--forest); }
+  .text-ink\/85 { color: rgba(var(--ink-rgb), 0.85); }
+
+  .btn-primary {
+    background-color: var(--forest);
+    color: #000000;
+    border: 1px solid var(--forest);
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background-color: var(--forest-600); border-color: var(--forest-600); }
+  .btn-primary:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+    cursor: pointer;
+  }
+  .btn-ghost:hover { background-color: var(--muted); border-color: #d6d3d1; }
+  .btn-ghost:focus-visible { outline: 2px solid var(--slate); outline-offset: 3px; }
+  .btn-ghost:active { transform: scale(0.98); }
+
+  a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; border-radius: 2px; }
+  .nav-link { color: var(--slate); text-decoration: none; font-weight: 500; }
+  .nav-link:hover { color: var(--forest); }
+  .nav-link:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; border-radius: 2px; }
+  .nav-link:active { opacity: 0.8; }
+
+  input, select, textarea {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--ink);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    font-family: inherit;
+  }
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 1px;
+    border-color: var(--forest);
+  }
+  .input-error { border-color: #b91c1c; }
+  .input-error:focus-visible { outline-color: #b91c1c; }
+  .error-msg { color: #b91c1c; font-size: 0.875rem; margin-top: 0.25rem; display: none; }
+
+  .section { padding: 96px 24px; }
+  @media (min-width: 1024px) { .section { padding: 128px 24px; } }
+
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--forest); margin-bottom: 12px; display: block; }
+
+  .h1 { font-family: 'Newsreader', serif; font-weight: 800; font-size: 2.5rem; line-height: 1.05; letter-spacing: -0.02em; }
+  @media (min-width: 768px) { .h1 { font-size: 3.75rem; } }
+  .h2 { font-family: 'Newsreader', serif; font-weight: 700; font-size: 1.875rem; line-height: 1.15; letter-spacing: -0.015em; }
+  @media (min-width: 768px) { .h2 { font-size: 2.5rem; } }
+  .h3 { font-family: 'Newsreader', serif; font-weight: 700; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.01em; }
+  p.body { max-width: 42rem; line-height: 1.6; color: var(--slate); }
+
+  .mobile-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #ffffff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 16px 20px; flex-direction: column; gap: 12px; z-index: 50; }
+  .mobile-menu.open { display: flex; }
+
+  .confirmation { display: none; border: 1px solid var(--border); background: var(--muted); border-radius: 8px; padding: 32px; text-align: center; }
+  .confirmation h3 { font-family: 'Newsreader', serif; font-weight: 800; font-size: 2rem; color: var(--ink); margin-bottom: 8px; }
+
+  .checklist li { position: relative; padding-left: 28px; margin-bottom: 10px; color: var(--slate); }
+  .checklist li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--forest);
+    border-radius: 4px;
+    background: #ffffff;
+  }
+</style>
+</head>
+<body>
+
+<nav class="fixed top-0 left-0 right-0 z-40 border-b border-hairline bg-white/80 backdrop-blur">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2 font-display font-800 text-ink tracking-tight text-xl" aria-label="ecofocus home">
+        <span class="w-2.5 h-2.5 rounded-full bg-forest inline-block"></span>
+        ecofocus
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="why-us.html" class="nav-link">Why ecofocus</a>
+        <a href="offerings.html" class="nav-link">Offerings</a>
+        <a href="investor-relations.html" class="nav-link">Investor Relations</a>
+        <a href="demo.html" class="btn-primary px-5 py-2 text-sm whitespace-nowrap">Book a Demo</a>
+      </div>
+      <button id="mobile-menu-btn" class="md:hidden p-2 text-ink hover:bg-muted rounded-md focus-visible:outline-none" aria-expanded="false" aria-controls="mobile-menu" type="button">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"></path></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="mobile-menu">
+    <a href="index.html" class="nav-link block py-2">Home</a>
+    <a href="why-us.html" class="nav-link block py-2">Why ecofocus</a>
+    <a href="offerings.html" class="nav-link block py-2">Offerings</a>
+    <a href="investor-relations.html" class="nav-link block py-2">Investor Relations</a>
+    <a href="demo.html" class="btn-primary block text-center py-2.5">Book a Demo</a>
+  </div>
+</nav>
+
+<main>
+
+<section class="section pt-24">
+  <div class="max-w-3xl mx-auto">
+    <span class="eyebrow">ESG Readiness &amp; Platform Demo</span>
+    <h1 class="h1 mb-6">Book a 30-minute evaluation call</h1>
+    <p class="body mb-10">Speak with our solutions team about your reporting obligations, current data sources, and what an audit-ready disclosure looks like for your company.</p>
+  </div>
+</section>
+
+<!-- Booking form -->
+<section class="bg-alabaster border-y border-hairline">
+  <div class="max-w-3xl mx-auto px-6 section">
+    <form id="demo-form" novalidate>
+      <div class="grid md:grid-cols-2 gap-6 mb-6">
+        <div class="col-span-full md:col-span-1">
+          <label class="block font-medium text-ink text-sm mb-2 font-mono-brand">Work Email <span class="text-xs text-slate/60 font-normal">required</span></label>
+          <input type="email" id="email" name="email" placeholder="name@company.com" required class="w-full px-4 py-3 text-sm">
+          <p class="error-msg" id="email-error">Please enter a valid work email address.</p>
+        </div>
+        <div class="col-span-full md:col-span-1">
+          <label class="block font-medium text-ink text-sm mb-2 font-mono-brand">Company Name <span class="text-xs text-slate/60 font-normal">required</span></label>
+          <input type="text" id="company" name="company" placeholder="Acme Corporation" required class="w-full px-4 py-3 text-sm">
+          <p class="error-msg" id="company-error">Please enter your company name.</p>
+        </div>
+      </div>
+      <div class="mb-6">
+        <label class="block font-medium text-ink text-sm mb-2 font-mono-brand">Primary Reporting Framework <span class="text-xs text-slate/60 font-normal">required</span></label>
+        <select id="framework" name="framework" required class="w-full px-4 py-3 text-sm bg-white">
+          <option value="">Select a framework</option>
+          <option value="csrd">CSRD (EU)</option>
+          <option value="issb">ISSB / IFRS S1 &amp; S2</option>
+          <option value="sec">SEC Climate Rules</option>
+          <option value="gri">GRI</option>
+          <option value="sasb">SASB</option>
+          <option value="multiple">Multiple frameworks</option>
+        </select>
+        <p class="error-msg" id="framework-error">Please select a reporting framework.</p>
+      </div>
+      <div class="mb-6">
+        <label class="block font-medium text-ink text-sm mb-2 font-mono-brand">Employee Headcount <span class="text-xs text-slate/60 font-normal">required</span></label>
+        <select id="headcount" name="headcount" required class="w-full px-4 py-3 text-sm bg-white">
+          <option value="">Select headcount</option>
+          <option value="1-100">1–100</option>
+          <option value="101-500">101–500</option>
+          <option value="501-1000">501–1,000</option>
+          <option value="1001-5000">1,001–5,000</option>
+          <option value="5000-plus">5,000+</option>
+        </select>
+        <p class="error-msg" id="headcount-error">Please select your employee headcount.</p>
+      </div>
+      <div class="col-span-full mb-6">
+        <label class="block font-medium text-ink text-sm mb-2 font-mono-brand">Message</label>
+        <textarea id="message" name="message" rows="4" placeholder="Tell us about your reporting timeline and current data sources..." class="w-full px-4 py-3 text-sm"></textarea>
+      </div>
+      <div class="mb-8 text-xs text-slate/60 font-mono-brand">
+        By submitting this form you agree to be contacted by ecofocus about your demo request.
+      </div>
+      <button type="submit" class="btn-primary px-6 py-3 w-full md:w-auto" id="submit-btn">Book a Demo</button>
+    </form>
+
+    <!-- Confirmation state -->
+    <div id="confirmation" class="confirmation mt-10">
+      <h3>Thank you, <span id="confirm-name"></span></h3>
+      <p class="text-slate mt-2 mb-6 max-w-sm mx-auto">We&rsquo;ve received your request and will confirm your 30-minute evaluation call within one business day at <strong id="confirm-email"></strong>.</p>
+      <div class="space-y-3 text-left max-w-sm mx-auto">
+        <p class="text-sm text-slate flex items-start gap-2"><span class="w-2 h-2 rounded-full bg-forest shrink-0 mt-2"></span> What to expect: a live walkthrough of the ecofocus platform</p>
+        <p class="text-sm text-slate flex items-start gap-2"><span class="w-2 h-2 rounded-full bg-forest shrink-0 mt-2"></span> Scope 1–3 data mapping and gap review</p>
+        <p class="text-sm text-slate flex items-start gap-2"><span class="w-2 h-2 rounded-full bg-forest shrink-0 mt-2"></span> CSRD, ISSB, GRI, SASB, or SEC Climate fit for your company</p>
+      </div>
+      <button type="button" class="btn-ghost px-6 py-3 mt-6 inline-block" id="reset-form">Book another demo</button>
+    </div>
+  </div>
+</section>
+
+<!-- What to Expect checklist -->
+<section class="section">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-16 items-start">
+      <div class="bg-forest p-10 rounded-lg text-white">
+        <span class="eyebrow" style="color:#bbf7d0;">What to expect</span>
+        <h2 class="h2 mb-6" style="color:#ffffff;">Your 30-minute evaluation call</h2>
+        <p class="text-slate/50 mb-8">A focused conversation — no sales pitch, no commitment.</p>
+        <ul class="checklist space-y-4 mb-8">
+          <li>Introductions and your reporting timeline</li>
+          <li>Review of your current ESG data sources</li>
+          <li>Platform walkthrough: ingestion to disclosure</li>
+          <li>Framework fit: CSRD, ISSB, SEC Climate, GRI, SASB</li>
+          <li>Next steps and pricing overview</li>
+        </ul>
+        <a href="#" class="btn-primary px-6 py-3 w-full text-center">Book a Demo</a>
+      </div>
+      <div>
+        <h2 class="h2 mb-6">How to prepare</h2>
+        <p class="body mb-8">Come ready to share which frameworks apply to your company, where your utility and ERP data lives, and who on your team will own disclosure sign-off. We&rsquo;ll handle the rest.</p>
+        <div class="border border-hairline rounded-lg p-8 bg-white">
+          <h3 class="h3 mb-4">Call agenda</h3>
+          <ol class="list-decimal list-inside space-y-3 text-slate text-sm leading-relaxed">
+            <li><strong>Minutes 0–5:</strong> Introductions and reporting obligations</li>
+            <li><strong>Minutes 5–15:</strong> Platform walkthrough — data ingestion to audit-ready output</li>
+            <li><strong>Minutes 15–25:</strong> Framework fit and gap review for your company</li>
+            <li><strong>Minutes 25–30:</strong> Next steps and pricing</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-hairline bg-ink text-white pt-16 pb-10">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
+      <div class="flex items-center gap-2 font-display font-800 text-xl tracking-tight">
+        <span class="w-2.5 h-2.5 rounded-full bg-forest inline-block"></span>
+        ecofocus
+      </div>
+      <p class="text-slate/50 text-sm max-w-xs md:max-w-none">Enterprise ESG reporting infrastructure for audit-ready disclosure.</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm text-slate/60 mb-10 border-t border-white/10 pt-8">
+      <div>
+        <h4 class="font-semibold text-white mb-4">Platform</h4>
+        <ul class="space-y-2">
+          <li><a href="offerings.html" class="text-white/80 hover:text-white transition">Offerings</a></li>
+          <li><a href="why-us.html" class="text-white/80 hover:text-white transition">Why ecofocus</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">Security</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-4">Company</h4>
+        <ul class="space-y-2">
+          <li><a href="index.html" class="text-white/80 hover:text-white transition">Home</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">About</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-4">Frameworks</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="text-white/80 hover:text-white transition">CSRD</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">ISSB</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">SEC Climate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-4">Contact</h4>
+        <ul class="space-y-2">
+          <li><a href="demo.html" class="text-white/80 hover:text-white transition">Book a Demo</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">IR Contact</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="text-slate/50 text-xs">© 2026 ecofocus Inc. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('mobile-menu-btn').addEventListener('click', function () {
+    const menu = document.getElementById('mobile-menu');
+    const expanded = this.getAttribute('aria-expanded') === 'true';
+    this.setAttribute('aria-expanded', !expanded);
+    menu.classList.toggle('open');
+  });
+
+  // Form validation and confirmation
+  const form = document.getElementById('demo-form');
+  const confirmation = document.getElementById('confirmation');
+  const fields = [
+    { id: 'email', validator: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), error: 'email-error' },
+    { id: 'company', validator: v => v.trim().length > 0, error: 'company-error' },
+    { id: 'framework', validator: v => v.length > 0, error: 'framework-error' },
+    { id: 'headcount', validator: v => v.length > 0, error: 'headcount-error' },
+  ];
+
+  function showError(fieldId, show) {
+    const input = document.getElementById(fieldId);
+    const errorEl = document.getElementById(fields.find(f => f.id === fieldId).error);
+    if (show) {
+      input.classList.add('input-error');
+      errorEl.style.display = 'block';
+    } else {
+      input.classList.remove('input-error');
+      errorEl.style.display = 'none';
+    }
+  }
+
+  function validateField(fieldId) {
+    const f = fields.find(x => x.id === fieldId);
+    const input = document.getElementById(fieldId);
+    const valid = f.validator(input.value);
+    showError(fieldId, !valid);
+    return valid;
+  }
+
+  fields.forEach(f => {
+    const input = document.getElementById(f.id);
+    input.addEventListener('blur', () => validateField(f.id));
+    input.addEventListener('input', () => {
+      if (input.classList.contains('input-error')) validateField(f.id);
+    });
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let valid = true;
+    fields.forEach(f => { if (!validateField(f.id)) valid = false; });
+    if (!valid) return;
+
+    const email = document.getElementById('email').value.trim();
+    const company = document.getElementById('company').value.trim();
+    document.getElementById('confirm-name').textContent = company;
+    document.getElementById('confirm-email').textContent = email;
+    form.style.display = 'none';
+    confirmation.style.display = 'block';
+    confirmation.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('reset-form').addEventListener('click', () => {
+    form.reset();
+    fields.forEach(f => {
+      document.getElementById(f.id).classList.remove('input-error');
+      document.getElementById(f.id + '-error').style.display = 'none';
+    });
+    form.style.display = '';
+    confirmation.style.display = 'none';
+  });
+</script>
+</body>
+</html>

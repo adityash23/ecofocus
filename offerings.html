@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offerings &amp; Solutions — ecofocus</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Newsreader:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #000000;
+    --slate: #4d4d4d;
+    --alabaster: #ffffff;
+    --muted: #f5f5f5;
+    --forest: #d4ed31;
+    --forest-600: #a8b826;
+    --border: #e5e5e5;
+    --ink-rgb: 0, 0, 0;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #ffffff;
+    color: var(--ink);
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "cv01", "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .font-display { font-family: 'Newsreader', ui-serif, Georgia, serif; }
+  .font-mono-brand { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+  .tracking-tight { letter-spacing: -0.02em; }
+  .border-hairline { border: 1px solid var(--border); }
+  .bg-alabaster { background-color: var(--alabaster); }
+  .bg-muted { background-color: var(--muted); }
+  .text-ink { color: var(--ink); }
+  .text-slate { color: var(--slate); }
+  .text-forest { color: var(--forest); }
+  .bg-forest { background-color: var(--forest); }
+  .border-forest { border-color: var(--forest); }
+  .text-ink\/85 { color: rgba(var(--ink-rgb), 0.85); }
+
+  .btn-primary {
+    background-color: var(--forest);
+    color: #000000;
+    border: 1px solid var(--forest);
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+  }
+  .btn-primary:hover { background-color: var(--forest-600); border-color: var(--forest-600); }
+  .btn-primary:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+  }
+  .btn-ghost:hover { background-color: var(--muted); border-color: #d6d3d1; }
+  .btn-ghost:focus-visible { outline: 2px solid var(--slate); outline-offset: 3px; }
+  .btn-ghost:active { transform: scale(0.98); }
+
+  a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; border-radius: 2px; }
+  .nav-link { color: var(--slate); text-decoration: none; font-weight: 500; }
+  .nav-link:hover { color: var(--forest); }
+  .nav-link:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; border-radius: 2px; }
+  .nav-link:active { opacity: 0.8; }
+
+  .section { padding: 96px 24px; }
+  @media (min-width: 1024px) { .section { padding: 128px 24px; } }
+
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--forest); margin-bottom: 12px; display: block; }
+
+  .h1 { font-family: 'Newsreader', serif; font-weight: 800; font-size: 2.5rem; line-height: 1.05; letter-spacing: -0.02em; }
+  @media (min-width: 768px) { .h1 { font-size: 3.75rem; } }
+  .h2 { font-family: 'Newsreader', serif; font-weight: 700; font-size: 1.875rem; line-height: 1.15; letter-spacing: -0.015em; }
+  @media (min-width: 768px) { .h2 { font-size: 2.5rem; } }
+  .h3 { font-family: 'Newsreader', serif; font-weight: 700; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.01em; }
+  p.body { max-width: 42rem; line-height: 1.6; color: var(--slate); }
+
+  .mobile-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #ffffff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 16px 20px; flex-direction: column; gap: 12px; z-index: 50; }
+  .mobile-menu.open { display: flex; }
+
+  /* Tab switcher */
+  .tab-list { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--slate);
+    padding: 10px 18px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8125rem;
+  }
+  .tab-btn:hover { border-color: var(--slate); color: var(--ink); }
+  .tab-btn:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+  .tab-btn.active { background: var(--forest); color: #ffffff; border-color: var(--forest); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Module spec table */
+  table.module-spec { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  table.module-spec th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  table.module-spec td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--slate);
+  }
+  table.module-spec tr:last-child td { border-bottom: none; }
+  table.module-spec tr td:first-child {
+    font-weight: 600;
+    color: var(--ink);
+    width: 30%;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8125rem;
+    background: var(--muted);
+  }
+
+  .module-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--muted);
+    color: var(--slate);
+  }
+</style>
+</head>
+<body>
+
+<nav class="fixed top-0 left-0 right-0 z-40 border-b border-hairline bg-white/80 backdrop-blur">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2 font-display font-800 text-ink tracking-tight text-xl" aria-label="ecofocus home">
+        <span class="w-2.5 h-2.5 rounded-full bg-forest inline-block"></span>
+        ecofocus
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="why-us.html" class="nav-link">Why ecofocus</a>
+        <a href="offerings.html" class="nav-link">Offerings</a>
+        <a href="investor-relations.html" class="nav-link">Investor Relations</a>
+        <a href="demo.html" class="btn-primary px-5 py-2 text-sm whitespace-nowrap">Book a Demo</a>
+      </div>
+      <button id="mobile-menu-btn" class="md:hidden p-2 text-ink hover:bg-muted rounded-md focus-visible:outline-none" aria-expanded="false" aria-controls="mobile-menu" type="button">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"></path></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="mobile-menu">
+    <a href="index.html" class="nav-link block py-2">Home</a>
+    <a href="why-us.html" class="nav-link block py-2">Why ecofocus</a>
+    <a href="offerings.html" class="nav-link block py-2">Offerings</a>
+    <a href="investor-relations.html" class="nav-link block py-2">Investor Relations</a>
+    <a href="demo.html" class="btn-primary block text-center py-2.5">Book a Demo</a>
+  </div>
+</nav>
+
+<main>
+
+<section class="section pt-24">
+  <div class="max-w-4xl mx-auto">
+    <span class="eyebrow">Product modules</span>
+    <h1 class="h1 mb-6">Offerings &amp; Solutions</h1>
+    <p class="body mb-10">Four core modules covering carbon accounting, multi-framework disclosure, AI-ready data, and supply chain risk. Select your company stage to see the relevant configuration.</p>
+  </div>
+</section>
+
+<!-- Tab switcher by company stage -->
+<section class="bg-alabaster border-y border-hairline">
+  <div class="max-w-7xl mx-auto px-6 section">
+    <div class="tab-list" role="tablist" aria-label="Company stage">
+      <button class="tab-btn active" id="tab-midmarket" role="tab" aria-selected="true" tabindex="0" aria-controls="panel-midmarket">Mid-Market — Preparing for First Report</button>
+      <button class="tab-btn" id="tab-enterprise" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-enterprise">Global Enterprise — Multi-Entity</button>
+    </div>
+
+    <div id="panel-midmarket" class="tab-panel active" role="tabpanel">
+      <div class="grid md:grid-cols-2 gap-16 items-start">
+        <div>
+          <span class="eyebrow">Configured for first-time reporters</span>
+          <h2 class="h2 mb-6">Mid-Market: Get audit-ready in one reporting cycle</h2>
+          <p class="body mb-8">ecofocus mid-market configuration prioritizes fast implementation, guided onboarding, and the frameworks most common for a first CSRD or ISSB disclosure.</p>
+          <ul class="space-y-5 mb-10">
+            <li class="flex gap-3 items-start">
+              <span class="w-6 h-6 flex items-center justify-center rounded bg-forest text-white font-mono-brand font-bold text-xs shrink-0">1</span>
+              <div>
+                <h4 class="font-semibold text-ink">Guided data ingestion</h4>
+                <p class="text-slate text-sm leading-relaxed">Connect ERP and utility feeds with step-by-step setup — no data engineering team required.</p>
+              </div>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="w-6 h-6 flex items-center justify-center rounded bg-forest text-white font-mono-brand font-bold text-xs shrink-0">2</span>
+              <div>
+                <h4 class="font-semibold text-ink">Framework starter packs</h4>
+                <p class="text-slate text-sm leading-relaxed">Pre-configured CSRD and ISSB templates so your first disclosure maps to the right requirements.</p>
+              </div>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="w-6 h-6 flex items-center justify-center rounded bg-forest text-white font-mono-brand font-bold text-xs shrink-0">3</span>
+              <div>
+                <h4 class="font-semibold text-ink">Gap detection before filing</h4>
+                <p class="text-slate text-sm leading-relaxed">AI flags missing fields and materiality gaps before your external assurer reviews the package.</p>
+              </div>
+            </li>
+          </ul>
+          <a href="demo.html" class="btn-primary px-6 py-3 inline-block">Book a Readiness Demo</a>
+        </div>
+        <div class="bg-white border border-hairline rounded-lg p-8">
+          <h3 class="h3 mb-6">Included modules</h3>
+          <ul class="space-y-4">
+            <li class="text-sm text-slate leading-relaxed">· Automated Carbon &amp; Scope 1–3 Accounting</li>
+            <li class="text-sm text-slate leading-relaxed">· Multi-Framework Disclosure Engine (CSRD, ISSB, GRI)</li>
+            <li class="text-sm text-slate leading-relaxed">· AI-Ready Data Lake &amp; XBRL Tagging</li>
+          </ul>
+          <p class="mt-6 text-xs text-slate/70 font-mono-brand">Implementation: 4–6 weeks<br>Support: guided onboarding + email</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-enterprise" class="tab-panel" role="tabpanel">
+      <div class="grid md:grid-cols-2 gap-16 items-start">
+        <div>
+          <span class="eyebrow">Configured for multi-entity groups</span>
+          <h2 class="h2 mb-6">Global Enterprise: Consolidate across entities</h2>
+          <p class="body mb-8">ecofocus enterprise configuration supports multi-entity consolidation, supply chain vendor scoring, and API-scale data ingestion for groups reporting under several frameworks at once.</p>
+          <ul class="space-y-5 mb-10">
+            <li class="flex gap-3 items-start">
+              <span class="w-6 h-6 flex items-center justify-center rounded bg-forest text-white font-mono-brand font-bold text-xs shrink-0">1</span>
+              <div>
+                <h4 class="font-semibold text-ink">Multi-entity consolidation</h4>
+                <p class="text-slate text-sm leading-relaxed">Roll up Scope 1–3 emissions across subsidiaries into a single group-level disclosure.</p>
+              </div>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="w-6 h-6 flex items-center justify-center rounded bg-forest text-white font-mono-brand font-bold text-xs shrink-0">2</span>
+              <div>
+                <h4 class="font-semibold text-ink">Supply chain ESG risk</h4>
+                <p class="text-slate text-sm leading-relaxed">Vendor scoring and risk screening across your supplier base with document-level evidence.</p>
+              </div>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="w-6 h-6 flex items-center justify-center rounded bg-forest text-white font-mono-brand font-bold text-xs shrink-0">3</span>
+              <div>
+                <h4 class="font-semibold text-ink">API-first data lake</h4>
+                <p class="text-slate text-sm leading-relaxed">Ingest utility, ERP, and travel data at scale via API, with XBRL-tagged outputs for every filing.</p>
+              </div>
+            </li>
+          </ul>
+          <a href="demo.html" class="btn-primary px-6 py-3 inline-block">Book an Enterprise Demo</a>
+        </div>
+        <div class="bg-white border border-hairline rounded-lg p-8">
+          <h3 class="h3 mb-6">Included modules</h3>
+          <ul class="space-y-4">
+            <li class="text-sm text-slate leading-relaxed">· All mid-market modules</li>
+            <li class="text-sm text-slate leading-relaxed">· Supply Chain ESG Risk &amp; Vendor Scoring</li>
+            <li class="text-sm text-slate leading-relaxed">· Multi-entity consolidation &amp; group reporting</li>
+            <li class="text-sm text-slate leading-relaxed">· API-scale data ingestion</li>
+          </ul>
+          <p class="mt-6 text-xs text-slate/70 font-mono-brand">Implementation: 8–12 weeks<br>Support: dedicated CSM + SLA</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Module spec table (editorial table, not card grid) -->
+<section class="section">
+  <div class="max-w-7xl mx-auto px-6">
+    <span class="eyebrow">Module specifications</span>
+    <h2 class="h2 mb-8">Core modules in detail</h2>
+    <table class="module-spec">
+      <thead>
+        <tr>
+          <th>Module</th>
+          <th>What it does</th>
+          <th>Output</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Automated Carbon &amp; Scope 1–3 Accounting</td>
+          <td>Ingests ERP spend and utility data, maps activity to emissions factors, and calculates Scope 1, 2, and 3 totals with gap detection.</td>
+          <td>Emissions ledger with audit trail</td>
+        </tr>
+        <tr>
+          <td>Multi-Framework Disclosure Engine (CSRD, ISSB, GRI)</td>
+          <td>Maps your data to CSRD ESRS, ISSB IFRS S1 &amp; S2, GRI, SASB, and SEC Climate disclosure requirements.</td>
+          <td>Framework-aligned disclosure package</td>
+        </tr>
+        <tr>
+          <td>AI-Ready Data Lake &amp; XBRL Tagging</td>
+          <td>Stores structured ESG data with XBRL tags so filings are machine-readable for regulators and assurers.</td>
+          <td>XBRL-tagged, machine-readable output</td>
+        </tr>
+        <tr>
+          <td>Supply Chain ESG Risk &amp; Vendor Scoring</td>
+          <td>Scores suppliers on ESG risk using document evidence and flags vendors that fall below your threshold.</td>
+          <td>Vendor risk register</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-hairline bg-ink text-white pt-16 pb-10">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
+      <div class="flex items-center gap-2 font-display font-800 text-xl tracking-tight">
+        <span class="w-2.5 h-2.5 rounded-full bg-forest inline-block"></span>
+        ecofocus
+      </div>
+      <p class="text-slate/50 text-sm max-w-xs md:max-w-none">Enterprise ESG reporting infrastructure for audit-ready disclosure.</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm text-slate/60 mb-10 border-t border-white/10 pt-8">
+      <div>
+        <h4 class="font-semibold text-white mb-4">Platform</h4>
+        <ul class="space-y-2">
+          <li><a href="why-us.html" class="text-white/80 hover:text-white transition">Why ecofocus</a></li>
+          <li><a href="index.html" class="text-white/80 hover:text-white transition">Home</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">Security</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-4">Company</h4>
+        <ul class="space-y-2">
+          <li><a href="investor-relations.html" class="text-white/80 hover:text-white transition">Investor Relations</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">About</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-4">Frameworks</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="text-white/80 hover:text-white transition">CSRD</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">ISSB</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">SEC Climate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-4">Contact</h4>
+        <ul class="space-y-2">
+          <li><a href="demo.html" class="text-white/80 hover:text-white transition">Book a Demo</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">IR Contact</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="text-slate/50 text-xs">© 2026 ecofocus Inc. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('mobile-menu-btn').addEventListener('click', function () {
+    const menu = document.getElementById('mobile-menu');
+    const expanded = this.getAttribute('aria-expanded') === 'true';
+    this.setAttribute('aria-expanded', !expanded);
+    menu.classList.toggle('open');
+  });
+
+  // Tab switcher logic
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+        t.setAttribute('tabindex', '-1');
+      });
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      tab.setAttribute('tabindex', '0');
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      if (panel) panel.classList.add('active');
+    });
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        tab.click();
+      }
+    });
+  });
+</script>
+</body>
+</html>

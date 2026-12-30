@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why ecofocus — Partner Evaluation</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Newsreader:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #000000;
+    --slate: #4d4d4d;
+    --alabaster: #ffffff;
+    --muted: #f5f5f5;
+    --forest: #d4ed31;
+    --forest-600: #a8b826;
+    --border: #e5e5e5;
+    --ink-rgb: 0, 0, 0;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #ffffff;
+    color: var(--ink);
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "cv01", "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .font-display { font-family: 'Newsreader', ui-serif, Georgia, serif; }
+  .font-mono-brand { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+  .tracking-tight { letter-spacing: -0.02em; }
+  .border-hairline { border: 1px solid var(--border); }
+  .bg-alabaster { background-color: var(--alabaster); }
+  .bg-muted { background-color: var(--muted); }
+  .text-ink { color: var(--ink); }
+  .text-slate { color: var(--slate); }
+  .text-forest { color: var(--forest); }
+  .bg-forest { background-color: var(--forest); }
+  .border-forest { border-color: var(--forest); }
+  .text-ink\/85 { color: rgba(var(--ink-rgb), 0.85); }
+
+  .btn-primary {
+    background-color: var(--forest);
+    color: #000000;
+    border: 1px solid var(--forest);
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+  }
+  .btn-primary:hover { background-color: var(--forest-600); border-color: var(--forest-600); }
+  .btn-primary:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+  }
+  .btn-ghost:hover { background-color: var(--muted); border-color: #d6d3d1; }
+  .btn-ghost:focus-visible { outline: 2px solid var(--slate); outline-offset: 3px; }
+  .btn-ghost:active { transform: scale(0.98); }
+
+  a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; border-radius: 2px; }
+  .nav-link { color: var(--slate); text-decoration: none; font-weight: 500; }
+  .nav-link:hover { color: var(--forest); }
+  .nav-link:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; border-radius: 2px; }
+  .nav-link:active { opacity: 0.8; }
+
+  input, select, textarea {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--ink);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 1px;
+    border-color: var(--forest);
+  }
+  .input-error { border-color: #b91c1c; }
+  .input-error:focus-visible { outline-color: #b91c1c; }
+  .error-msg { color: #b91c1c; font-size: 0.875rem; margin-top: 0.25rem; display: none; }
+
+  .section { padding: 96px 24px; }
+  @media (min-width: 1024px) { .section { padding: 128px 24px; } }
+
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--forest); margin-bottom: 12px; display: block; }
+
+  .h1 { font-family: 'Newsreader', serif; font-weight: 800; font-size: 2.5rem; line-height: 1.05; letter-spacing: -0.02em; }
+  @media (min-width: 768px) { .h1 { font-size: 3.75rem; } }
+  .h2 { font-family: 'Newsreader', serif; font-weight: 700; font-size: 1.875rem; line-height: 1.15; letter-spacing: -0.015em; }
+  @media (min-width: 768px) { .h2 { font-size: 2.5rem; } }
+  .h3 { font-family: 'Newsreader', serif; font-weight: 700; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.01em; }
+  p.body { max-width: 42rem; line-height: 1.6; color: var(--slate); }
+
+  .mobile-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #ffffff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 16px 20px; flex-direction: column; gap: 12px; z-index: 50; }
+  .mobile-menu.open { display: flex; }
+
+  /* Comparison table */
+  table.compare { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  table.compare th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  table.compare td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--slate);
+  }
+  table.compare tr:last-child td { border-bottom: none; }
+  table.compare tr td:first-child {
+    font-weight: 600;
+    color: var(--ink);
+    width: 30%;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8125rem;
+    background: var(--muted);
+  }
+  table.compare tr td:nth-child(2) { color: #b91c1c; font-weight: 600; }
+  table.compare tr td:nth-child(3) { color: #b45309; font-weight: 600; }
+  table.compare tr td:nth-child(4) { color: var(--forest); font-weight: 700; }
+
+  .badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .badge-eco { background: #f0fdf4; color: var(--forest); border-color: var(--forest); }
+  .badge-legacy { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+  .badge-sheet { background: #fffbeb; color: #b45309; border-color: #fcd34d; }
+
+  /* Guarantee cards — horizontal rows, not a card grid */
+  .guarantee-row { display: grid; grid-template-columns: 1fr 3fr; gap: 0; border-bottom: 1px solid var(--border); align-items: center; }
+  .guarantee-row:last-child { border-bottom: none; }
+  .guarantee-tag { padding: 24px; background: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 0.8125rem; font-weight: 700; color: var(--forest); border-right: 1px solid var(--border); }
+  .guarantee-body { padding: 24px; }
+  .guarantee-body h4 { font-family: 'Newsreader', serif; font-weight: 700; font-size: 1.125rem; color: var(--ink); margin-bottom: 6px; }
+
+  .mobile-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #ffffff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 16px 20px; flex-direction: column; gap: 12px; z-index: 50; }
+  .mobile-menu.open { display: flex; }
+</style>
+</head>
+<body>
+
+<nav class="fixed top-0 left-0 right-0 z-40 border-b border-hairline bg-white/80 backdrop-blur">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2 font-display font-800 text-ink tracking-tight text-xl" aria-label="ecofocus home">
+        <span class="w-2.5 h-2.5 rounded-full bg-forest inline-block"></span>
+        ecofocus
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="why-us.html" class="nav-link">Why ecofocus</a>
+        <a href="offerings.html" class="nav-link">Offerings</a>
+        <a href="investor-relations.html" class="nav-link">Investor Relations</a>
+        <a href="demo.html" class="btn-primary px-5 py-2 text-sm whitespace-nowrap">Book a Demo</a>
+      </div>
+      <button id="mobile-menu-btn" class="md:hidden p-2 text-ink hover:bg-muted rounded-md focus-visible:outline-none" aria-expanded="false" aria-controls="mobile-menu" type="button">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"></path></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="mobile-menu">
+    <a href="index.html" class="nav-link block py-2">Home</a>
+    <a href="why-us.html" class="nav-link block py-2">Why ecofocus</a>
+    <a href="offerings.html" class="nav-link block py-2">Offerings</a>
+    <a href="investor-relations.html" class="nav-link block py-2">Investor Relations</a>
+    <a href="demo.html" class="btn-primary block text-center py-2.5">Book a Demo</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- Hero-ish intro -->
+<section class="section pt-24">
+  <div class="max-w-3xl mx-auto">
+    <span class="eyebrow">Partner evaluation</span>
+    <h1 class="h1 mb-6">Why switch to ecofocus</h1>
+    <p class="body mb-10">CFOs, Chief Sustainability Officers, General Counsel, and Investor Relations leads choose ecofocus because audit-ready disclosure starts with auditable data — not spreadsheets and consulting hours.</p>
+    <a href="demo.html" class="btn-primary px-6 py-3">Book an ESG Readiness Demo</a>
+  </div>
+</section>
+
+<!-- Comparison table (editorial table, not card grid) -->
+<section class="bg-alabaster border-y border-hairline">
+  <div class="max-w-7xl mx-auto px-6 section">
+    <span class="eyebrow">How ecofocus compares</span>
+    <h2 class="h2 mb-8">ecofocus versus legacy consultants and spreadsheets</h2>
+    <table class="compare mb-10">
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th>Legacy ESG Consultants</th>
+          <th>Generic Spreadsheets</th>
+          <th>ecofocus</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Time to first disclosure</td>
+          <td><span class="badge badge-legacy">12–16 weeks</span></td>
+          <td><span class="badge badge-sheet">8–12 weeks</span></td>
+          <td><span class="badge badge-eco">2–4 weeks</span></td>
+        </tr>
+        <tr>
+          <td>Data collection</td>
+          <td>Manual interviews and email requests</td>
+          <td>Manual entry by finance teams</td>
+          <td>ERP and utility API ingestion on a schedule</td>
+        </tr>
+        <tr>
+          <td>Auditability</td>
+          <td>Consultant workpapers, not shared</td>
+          <td>No traceable edit history</td>
+          <td>Traceable audit trail with change logs</td>
+        </tr>
+        <tr>
+          <td>AI readiness</td>
+          <td>PDF reports, not machine-readable</td>
+          <td>Unstructured cells and formulas</td>
+          <td>Machine-readable XBRL-tagged outputs</td>
+        </tr>
+        <tr>
+          <td>Scope 1–3 mapping</td>
+          <td>Manual category assignment</td>
+          <td>Manual formulas, error-prone</td>
+          <td>Automated mapping with gap detection</td>
+        </tr>
+        <tr>
+          <td>Frameworks supported</td>
+          <td>Selected frameworks per engagement</td>
+          <td>None built in</td>
+          <td>CSRD, ISSB, GRI, SASB, SEC Climate</td>
+        </tr>
+        <tr>
+          <td>Total cost of ownership</td>
+          <td>High recurring project fees</td>
+          <td>Low software cost, high labor cost</td>
+          <td>Predictable platform subscription</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="body">ecofocus replaces recurring consulting engagements with a predictable platform cost and cuts the time to first disclosure from months to weeks.</p>
+  </div>
+</section>
+
+<!-- What AI-ready ESG data means (asymmetric split) -->
+<section class="section">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+      <div class="order-2 md:order-1">
+        <span class="eyebrow">Deep dive</span>
+        <h2 class="h2 mb-6">What "AI-ready ESG data" actually means</h2>
+        <p class="body mb-8">AI-ready means your emissions data is structured, tagged, and traceable before it ever reaches a disclosure. ecofocus automates the three layers that make external assurance possible:</p>
+        <ul class="space-y-6 mb-10">
+          <li class="flex gap-3 items-start">
+            <span class="w-6 h-6 flex items-center justify-center rounded bg-forest text-ink font-mono-brand font-bold text-xs shrink-0">1</span>
+            <div>
+              <h4 class="font-semibold text-ink">Machine-readable XBRL tagging</h4>
+              <p class="text-slate text-sm leading-relaxed">Every data point carries an XBRL tag so regulators and assurers can consume filings programmatically — no manual re-keying.</p>
+            </div>
+          </li>
+          <li class="flex gap-3 items-start">
+            <span class="w-6 h-6 flex items-center justify-center rounded bg-forest text-ink font-mono-brand font-bold text-xs shrink-0">2</span>
+            <div>
+              <h4 class="font-semibold text-ink">Automated Scope 1–3 emissions mapping</h4>
+              <p class="text-slate text-sm leading-relaxed">Utility bills, ERP spend, and travel records map to Scope 1, 2, and 3 categories on ingestion, with missing fields flagged before reporting.</p>
+            </div>
+          </li>
+          <li class="flex gap-3 items-start">
+            <span class="w-6 h-6 flex items-center justify-center rounded bg-forest text-ink font-mono-brand font-bold text-xs shrink-0">3</span>
+            <div>
+              <h4 class="font-semibold text-ink">Traceable audit trails for external assurance</h4>
+              <p class="text-slate text-sm leading-relaxed">Every figure links back to its source record and the user who last changed it, so your external assurer can verify without sampling blind.</p>
+            </div>
+          </li>
+        </ul>
+        <a href="demo.html" class="btn-primary px-6 py-3 inline-block">See AI-ready data in action</a>
+      </div>
+      <div class="order-1 md:order-2 bg-muted border border-hairline rounded-lg p-10">
+        <h3 class="h3 mb-6">Data flow</h3>
+        <div class="space-y-4">
+          <div class="flex items-center gap-4 p-4 bg-white border border-hairline rounded">
+            <div class="w-8 h-8 rounded bg-forest text-ink flex items-center justify-center font-mono-brand font-bold text-xs">ERP</div>
+            <div class="flex-1 text-sm text-slate">ERP and finance feeds</div>
+            <div class="w-4 h-4 bg-slate/20 rounded-full"></div>
+          </div>
+          <div class="flex items-center gap-4 p-4 bg-white border border-hairline rounded">
+            <div class="w-8 h-8 rounded bg-forest text-ink flex items-center justify-center font-mono-brand font-bold text-xs">AI</div>
+            <div class="flex-1 text-sm text-slate">Structuring, mapping, gap detection</div>
+            <div class="w-4 h-4 bg-slate/20 rounded-full"></div>
+          </div>
+          <div class="flex items-center gap-4 p-4 bg-white border border-hairline rounded">
+            <div class="w-8 h-8 rounded bg-forest text-ink flex items-center justify-center font-mono-brand font-bold text-xs">XBRL</div>
+            <div class="flex-1 text-sm text-slate">Tagged, audit-ready output</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Security & governance guarantees (horizontal rows) -->
+<section class="bg-alabaster border-y border-hairline">
+  <div class="max-w-7xl mx-auto px-6 section">
+    <span class="eyebrow">Enterprise guarantees</span>
+    <h2 class="h2 mb-10">Security, governance, and data lineage</h2>
+    <div class="space-y-0">
+      <div class="guarantee-row">
+        <div class="guarantee-tag">SOC 2 Type II</div>
+        <div class="guarantee-body">
+          <h4>Independent security audit</h4>
+          <p class="text-slate text-sm leading-relaxed">SOC 2 Type II attestation covering security, availability, and confidentiality controls, renewed annually.</p>
+        </div>
+      </div>
+      <div class="guarantee-row">
+        <div class="guarantee-tag">ISO 27001</div>
+        <div class="guarantee-body">
+          <h4>Certified information security</h4>
+          <p class="text-slate text-sm leading-relaxed">ISO 27001-certified information security management system across platform engineering and operations.</p>
+        </div>
+      </div>
+      <div class="guarantee-row">
+        <div class="guarantee-tag">Data lineage</div>
+        <div class="guarantee-body">
+          <h4>Full traceability</h4>
+          <p class="text-slate text-sm leading-relaxed">Every disclosed figure links to its source system, the transformation applied, and the user who approved it — for external assurance.</p>
+        </div>
+      </div>
+      <div class="guarantee-row">
+        <div class="guarantee-tag">XBRL tagging</div>
+        <div class="guarantee-body">
+          <h4>Machine-readable filings</h4>
+          <p class="text-slate text-sm leading-relaxed">Outputs carry XBRL tags aligned to CSRD, ISSB, GRI, SASB, and SEC Climate taxonomies.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-hairline bg-ink text-white pt-16 pb-10">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
+      <div class="flex items-center gap-2 font-display font-800 text-xl tracking-tight">
+        <span class="w-2.5 h-2.5 rounded-full bg-forest inline-block"></span>
+        ecofocus
+      </div>
+      <p class="text-slate/50 text-sm max-w-xs md:max-w-none">Enterprise ESG reporting infrastructure for audit-ready disclosure.</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm text-slate/60 mb-10 border-t border-white/10 pt-8">
+      <div>
+        <h4 class="font-semibold text-white mb-4">Platform</h4>
+        <ul class="space-y-2">
+          <li><a href="offerings.html" class="text-white/80 hover:text-white transition">Offerings</a></li>
+          <li><a href="index.html" class="text-white/80 hover:text-white transition">Home</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">Security</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-4">Company</h4>
+        <ul class="space-y-2">
+          <li><a href="investor-relations.html" class="text-white/80 hover:text-white transition">Investor Relations</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">About</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-4">Frameworks</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="text-white/80 hover:text-white transition">CSRD</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">ISSB</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">SEC Climate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-4">Contact</h4>
+        <ul class="space-y-2">
+          <li><a href="demo.html" class="text-white/80 hover:text-white transition">Book a Demo</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">IR Contact</a></li>
+          <li><a href="#" class="text-white/80 hover:text-white transition">Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="text-slate/50 text-xs">© 2026 ecofocus Inc. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('mobile-menu-btn').addEventListener('click', function () {
+    const menu = document.getElementById('mobile-menu');
+    const expanded = this.getAttribute('aria-expanded') === 'true';
+    this.setAttribute('aria-expanded', !expanded);
+    menu.classList.toggle('open');
+  });
+</script>
+</body>
+</html>
